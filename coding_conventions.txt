@@ -1,0 +1,75 @@
+================================================================================
+CODING CONVENTIONS - MUNDIVEO FRONTEND (REACT + TYPESCRIPT + TAILWIND CSS)
+================================================================================
+
+1. NAMING CONVENTIONS
+--------------------------------------------------------------------------------
+Term                      Notatie                                         Code voorbeeld
+--------------------------------------------------------------------------------
+Class name                PascalCase                                      class VideoService {}
+Method/function name      camelCase                                       function fetchVideos() {}
+Parameter/argument name   camelCase                                       function getVideos(videoId: number) {}
+Object name               camelCase                                       const videoItem = { id: 1, title: "Intro" };
+Interface name            PascalCase (no I prefix)                        interface VideoProps { title: string; }
+Local variable name       camelCase                                       let currentPage = 1;
+Private variable name     camelCase with private                          private apiToken: string;
+Public variable name      camelCase with public                           public username: string;
+Constant name             UPPER_SNAKE_CASE                                const MAX_TITLE_LENGTH = 255;
+Global variable name      UPPER_SNAKE_CASE (avoid; use exports/Context)   export const API_BASE_URL = "/api";
+Comments                  // single-line or /** */ JSDoc                  // Load paginated homepage videos
+
+
+2. COMPONENTS & PREFIXES
+--------------------------------------------------------------------------------
+Component                 Prefix / Suffix                                 Code voorbeeld
+--------------------------------------------------------------------------------
+React Component           None (PascalCase)                               VideoPlayer, VideoCard, Navbar
+Page / Route Component    Page (suffix)                                   HomePage, WatchPage, UploadPage
+Custom Hook               use (prefix)                                    useAuth(), useVideos()
+Event Prop                on (prefix)                                     onLike, onUpload, onSelect
+Event Handler Function    handle (prefix)                                 handleLike(), handleUpload()
+Boolean State / Prop      is, has, should (prefix)                        isLoading, hasLiked, shouldAutoplay
+Props Interface           Props (suffix)                                  interface VideoCardProps {}
+Context Provider          Provider (suffix)                               AuthProvider, ThemeProvider
+
+
+3. CODE STANDAARDEN
+--------------------------------------------------------------------------------
+Standaard                   Regel                                                                     Code voorbeeld
+--------------------------------------------------------------------------------
+Predefine types             Always type props, state, and API responses explicitly. Avoid 'any'.      const [views, setViews] = useState<number>(0);
+Brackets uitlijnen          Opening brace { on the same line                                          if (isLoggedIn) { openUpload(); }
+Variable declaration        Use const by default, let only when reassigned. Never var.                const pageSize = 20;
+Function declaration        Use function for React components, arrow functions for callbacks.         const onSelect = (id: number) => setId(id);
+Enums                       Prefer TypeScript union types over enum.                                  type Quality = "480p" | "720p" | "1080p";
+Indenting and whitespaces   Use tabs for indentation (width 2 or 4). LF line endings (.gitattributes)  function App() { return <main />; }
+Line length & wrapping      Max 80 to 100 characters. Wrap long JSX props onto new lines.             <VideoPlayer src={videoUrl} autoplay={false} />
+
+
+4. AANVULLENDE AFSPRAKEN
+--------------------------------------------------------------------------------
+
+ACRONYMS
+Treat acronyms as normal words in camelCase and PascalCase (for example: userId, videoUrl, jwtToken, gdprConsent, ApiClient).
+
+GIT VERSION CONTROL
+- Repository: All code, issues, and Pull Requests live in our team's personal GitHub repository.
+- Branching: Never commit or push directly to main. Always branch off main using feature/short-name, fix/short-name, or chore/short-name (e.g., feature/video-player, fix/navbar-layout).
+- Pull Requests: Open a Pull Request on GitHub when a task is done and require at least one teammate to review and approve before merging into main. Delete the branch after merging.
+- Commit messages: Write short, clear commits in imperative mood using Conventional Commits (feat: add video grid, fix: mobile menu alignment, chore: configure prettier).
+- Syncing: Pull the latest changes from main before starting a new branch to avoid merge conflicts.
+- Line endings & ignored files: Use LF line endings (* text=auto in .gitattributes). Never commit node_modules/, .env, .env.*, dist/, build/, .next/, .vscode/, .idea/, uploads/, tmp/, or local video files (*.mp4, *.mov, *.webm).
+
+FILE STRUCTURE
+Keep all React, TypeScript, and Tailwind CSS code inside frontend/, keeping project documentation in docs/ and shared images in assets/. Organize frontend/src/ into components/ (PascalCase.tsx, e.g., VideoPlayer.tsx, VideoCard.tsx, Navbar.tsx), pages/ (PascalCase.tsx, e.g., HomePage.tsx, WatchPage.tsx, UploadPage.tsx), hooks/ (camelCase.ts, e.g., useAuth.ts, useVideos.ts), services/ for API requests to /api/videos, /api/users, /api/search, and /api/recommendations (camelCase.ts), types/ (camelCase.ts, e.g., video.ts, user.ts), and utils/ (camelCase.ts). Reference the official logo directly from assets/mundiveo-logo.jpg.
+
+POINTS OF ATTENTION
+Use only the official hex codes and Tailwind config values from docs/BRANDING.md, and do not invent extra brand colors or alter the logo. Wrap Video.js inside one reusable VideoPlayer.tsx component (including the quality selector) instead of setting it up inside individual pages. Use Prettier and ESLint in your repo so tabs, quotes, and Tailwind class ordering stay identical across the whole team. Follow docs/FUNCTIONAL_DESIGN.md and docs/TECHNICAL_DESIGN.md as the source of truth if anything conflicts with VIBE_CODE_BRIEF.md. All code for MundiVeo falls under the AGPL-3.0 license.
+
+DO'S & DON'TS
+- Do: Use explicit pagination or a visible "you're all caught up" boundary on the video grid instead of endless infinite scroll.
+- Do: Provide a clear, easy-to-disable toggle if auto-play next video is included.
+- Do: Use semantic HTML (<button>, <nav>, <main>) and keep Tailwind classes consistently ordered.
+- Do: Report real security vulnerabilities privately rather than via public issues.
+- Don't: Build out-of-scope MVP features such as 18+/age-verification modals, ad slots, payment/subscription UI, decentralized storage, or LLM-generated recommendations.
+- Don't: Hardcode media URLs, store plaintext secrets, use any or var, or leave console.log() statements in Pull Requests.
