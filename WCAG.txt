@@ -1,0 +1,33 @@
+WCAG 2.1 AA RICHTLIJNEN - MUNDIVEO FRONT-END (USER PAGES)
+
+
+!!!--WE KIJKEN GEZAMELIJK NOG WELKE WE VAN DEZE GAAN HANDHAVEN--!!!
+	
+
+1. ALGEMEEN (ALLE PAGINA'S)
+- Paginatitels (2.4.2): Elke pagina/route heeft een eigen, duidelijke <title> (bijv. Home - Mundiveo, Profiel - Mundiveo).
+- Toetsenbordbediening (2.1.1): Alle knoppen, links, zoekbalken en dropdowns zijn zonder muis te bedienen via Tab, Enter en Escape.
+- Zichtbare focus (2.4.7): Elementen krijgen een duidelijke focus-ring (bijv. Tailwind focus-visible) bij navigatie met het toetsenbord.
+- Tekst schalen & Reflow (1.4.4 / 1.4.10): De layout breekt niet en krijgt geen horizontale scrollbalken bij 200% zoom of op mobiele schermen.
+- Taalinstelling (3.1.1): De actieve paginataal staat correct in het HTML lang-attribuut (bijv. <html lang="nl"> of "en") en wordt bijgewerkt bij gebruik van de taalschakelaar.
+- Icoon-knoppen (4.1.2): Knoppen met alleen een icoon (zoals bewerken, notificaties, instellingen en externe login-iconen) hebben een duidelijke aria-label.
+- Klikruimte (2.5.5): Interactieve knoppen en kaarten hebben voldoende formaat en tussenruimte zodat ze makkelijk aan te klikken zijn.
+
+2. EERSTE PAGINA (HOME / OVERZICHT)
+- Koppenstructuur (1.3.1): Gebruik een logische opbouw van HTML-koppen (H1 voor de hoofdtitel, H2/H3 voor secties en video's).
+- Alt-teksten (1.1.1): Video-thumbnails hebben een beschrijvende alt-tekst, of alt="" als de titel er direct onder al als klikbare link staat.
+- Zoekfunctie (3.3.2): De zoekbalk heeft een toegankelijk label (zichtbaar of via aria-label) voor schermlezers.
+
+3. VIDEOSPELER
+- Ondertiteling (1.2.2): De videospeler ondersteunt gesloten ondertiteling (CC) via het <track>-element.
+- Geen automatische audio (1.4.2): Video's spelen niet automatisch met geluid af langer dan 3 seconden zonder directe pauze- of dempknop.
+- Spelerbediening (4.1.2): Play, pauze, tijdlijn, volume, ondertiteling, instellingen en fullscreen zijn volledig met het toetsenbord te bedienen en hebben een duidelijke naam voor schermlezers.
+
+4. SIGN IN & SIGN UP PAGINA
+- Formulierlabels (1.3.1 / 3.3.2): Elk invoerveld (e-mail, gebruikersnaam, wachtwoord) is gekoppeld aan een echt HTML <label> (niet alleen een placeholder).
+- Foutmeldingen (3.3.1 / 3.3.3): Foutieve invoer geeft een duidelijke tekstuele foutmelding met uitleg hoe het opgelost kan worden (bijv. via aria-describedby).
+- Wachtwoordmanagers (3.3.8): Plakken (copy-paste) in invoervelden wordt niet geblokkeerd en velden gebruiken juiste autocomplete-attributen (zoals autocomplete="email" en "current-password").
+
+5. PROFIELPAGINA
+- Statusmeldingen (4.1.3): Acties zoals het opslaan van profielwijzigingen of het volgen/ontvolgen van gebruikers worden via een aria-live melding doorgegeven aan schermlezers.
+- Consistente navigatie (3.2.3): Navigatie- en actieknoppen staan op een vaste, voorspelbare plek.
