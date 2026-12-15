@@ -2,11 +2,15 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Navbar.css';
 
-export default function Navbar({ onSearch }) {
-	const [isOpen, setIsOpen] = useState(false);
-	const [searchQuery, setSearchQuery] = useState('');
+interface NavbarProps {
+	onSearch?: (query: string) => void;
+}
 
-	const handleSearchChange = (e) => {
+export default function Navbar({ onSearch }: NavbarProps) {
+	const [isOpen, setIsOpen] = useState<boolean>(false);
+	const [searchQuery, setSearchQuery] = useState<string>('');
+
+	const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const value = e.target.value;
 		setSearchQuery(value);
 		if (onSearch) {
