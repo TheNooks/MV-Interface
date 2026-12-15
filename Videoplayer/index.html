@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundiveo</title>
+    <link rel="stylesheet" href="stylesheet.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="nav-left">
+            <a href="#" class="logo-link">
+              <img src="playlogoicon.png" alt="playlogoicon">
+                <h1 class="logo" alt="Mundiveo logo">Mundiveo</h1>
+            </a>
+            <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+
+        <div class="nav-menu" id="navMenu">
+            <div class="searchbar">
+                <img class="searchlogo" src="searchlogo.png" alt="Search">
+                <input type="text" placeholder="Search videos, tags, creators...">
+            </div>
+
+            <div class="nav-actions">
+                <button class="btn-signin">Sign in</button>
+                <button class="btn-signup">Sign up</button>
+                <button class="icon-btn" aria-label="Accessibility settings">
+                    <img src="accessibilityicon.png" alt="Accessibility">
+                </button>
+                <button class="icon-btn profile-btn" aria-label="User profile">
+                    <img src="profileicon.png" alt="Profile">
+                </button>
+            </div>
+        </div>
+        <div id="accessibilitypopover" class="accessibilitypopover open" role="dialog" aria-label="Appearance Settings">
+
+        </div>
+    </header>
+
+    <footer></footer>
+
+    <script src="app.js"></script>
+    <script src="navbar.js"></script>
+</body>
+
+</html>
