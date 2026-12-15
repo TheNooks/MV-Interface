@@ -52,6 +52,7 @@ export default function Navbar({ onSearch }: NavbarProps) {
 					/>
 				</div>
 
+
 				<div className="nav-actions">
 					<Link to="/signin" className="btn-signin" onClick={closeMenu}>
 						Sign in
