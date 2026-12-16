@@ -65,7 +65,7 @@ const videos = [
         title: "alephants day of a life in the zoo",
         info: "Learn more about elaphants and see a day in the life of one in the zoo.",
         views: 98765 + " views" ,
-        duration: "15:20"
+        duration: "1:15:20"
     },
     {
         id: 9,
@@ -96,7 +96,7 @@ const videos = [
         thumbnail: "https://img.youtube.com/vi/RgKAFK5djSk/hqdefault.jpg",
         title: "How to build the best sandcastle",
         info: "Tips and tricks for building a sandcastle that survives the tide.",
-        views: 600,
+        views: 600 + " views" ,
         duration: "20:58"
     },
     {
@@ -104,7 +104,7 @@ const videos = [
         thumbnail: "https://img.youtube.com/vi/fJ9rUzIMcZQ/hqdefault.jpg",
         title: "Top 10 scariest rides of 2026",
         info: "A countdown of the most extreme rides around the world.",
-        views: 450000,
+        views: 450000 + " views" ,
         duration: "5:49"
     },
     {
@@ -112,7 +112,7 @@ const videos = [
         thumbnail: "https://img.youtube.com/vi/OPf0YbXqDm0/hqdefault.jpg",
         title: "Job simulator playthrough part 3!",
         info: "Part 3 of my playthrough, with some very chaotic moments.",
-        views: 10000,
+        views: 10000 + " views" ,
         duration: "1:30:23"
     },
     {
@@ -120,7 +120,7 @@ const videos = [
         thumbnail: "https://img.youtube.com/vi/YQHsXMglC9A/hqdefault.jpg",
         title: "The roses live concert 26",
         info: "Full live concert recording from the 2026 tour.",
-        views: 2000000,
+        views: 2000000 + " views" ,
         duration: "4:02"
     },
     {
@@ -128,7 +128,7 @@ const videos = [
         thumbnail: "https://img.youtube.com/vi/hT_nvWreIhg/hqdefault.jpg",
         title: "How to animate in blender tutorial",
         info: "A beginner tutorial that walks through your first animation.",
-        views: 385000,
+        views: 385000 + " views" ,
         duration: "19:45"
     }
 ];
@@ -143,7 +143,8 @@ function createCard(video) {
     // fixed structure of a card (doesnt have user data inside yet)
     card.innerHTML = `
         <div class="thumb">
-            <img alt="" loading="lazy">
+            <img class="thumb-img" alt="" loading="lazy">
+            <img class="play-button" src="image's/favicon.ico" alt="">
             <span class="duration"></span>
         </div>
         <h3></h3>
@@ -151,8 +152,8 @@ function createCard(video) {
     `;
 
     //  fill in the user data from the video object. textcontent is safe: it cant inject html code
-    card.querySelector("img").src = video.thumbnail;
-    card.querySelector("img").alt = video.title;
+    card.querySelector(".thumb-img").src = video.thumbnail;
+    card.querySelector(".thumb-img").alt = video.title;
     card.querySelector(".duration").textContent = video.duration;
     card.querySelector("h3").textContent = video.title;
     card.querySelector("p").textContent = video.views;

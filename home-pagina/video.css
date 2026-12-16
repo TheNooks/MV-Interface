@@ -29,7 +29,7 @@ body {
     overflow: hidden;
 }
 
-.thumb img {
+.thumb-img {
     width: 100%;
     height: 100%;
     object-fit: cover; /* fill the box without stretching the image */
@@ -45,6 +45,27 @@ body {
     border-radius: 6px;
     background-color:#0f2c4c;
     opacity: 0.8;
+}
+
+/* play button: centeredd on the thumnail, hidden until hover */
+.play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* moves it back by half its own size so its exactly centered */
+    width: 48px;
+    height: 48px;
+    opacity: 0; /* invisible by default */
+    transition: opacity 0.2s ease; /* fade in and out */
+    pointer-events: none; /* clicks go through the card link */
+}
+
+/* shows the play button when hovering over the thumbnail */
+.thumb:hover .play-button {
+    opacity: 1;
+    background-color:#0f2c4c;
+    opacity: 0.8;
+    border-radius: 25px;
 }
 
 /* fewer columns on smaller screens */
