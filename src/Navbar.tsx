@@ -27,7 +27,7 @@ export default function Navbar({ onSearch }: NavbarProps) {
 					<img src="/playlogoicon.png" alt="Mundiveo play icon" className="playlogoicon-img" />
 					<h1 className="logo">Mundiveo</h1>
 				</Link>
-
+			
 				<button
 					type="button"
 					className="menu-toggle"
