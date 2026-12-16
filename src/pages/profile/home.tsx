@@ -1,4 +1,9 @@
-export default function Profile() {
+import { Link } from 'react-router-dom';
 
-  return <h1>This is homepage part</h1>
+export default function Home() {
+	return (
+		<main>
+			<Link to="/watch">Go to Watch</Link>
+		</main>
+	);
 }
