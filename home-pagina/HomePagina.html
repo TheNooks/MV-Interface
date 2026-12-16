@@ -6,16 +6,19 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>HomePagina</title>
 
-        <link rel="videostyle" href="video.css">
+        <!-- links the stylesheet  for the video grid -->
+        <link rel="stylesheet" href="video.css">
     </head>
     <body>
 
-        <!-- tekst dat bovenaan de video's komt -->
+        <!-- text shown above the video -->
         <h1>Trending on MundiVeo</h1>
         <p>watching is free - sign in to like, comment and follow creators.</p>
 
-        <!-- grid van video's die worden weergegeven op de homepagina -->
+        <!-- empty container: the js fills this with video cards -->
         <div id="video-grid" class="video-grid"></div>
+
+        <!-- loads the script last, so the container above already exists when the script runs -->
         <script src="video.js"></script>
 
     </body>
