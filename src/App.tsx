@@ -1,36 +1,59 @@
-// import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { BrowserRouter, Routes, Route, useNavigate, useParams } from 'react-router-dom';
 import Navbar from './Navbar';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-
 import './App.css';
 import Profile from './pages/profile/index.tsx';
 import Signup from './pages/profile/signup.tsx';
 import Signin from './pages/profile/signin.tsx';
 import Home from './pages/home/home.tsx';
+import Watch, { type WatchVideo } from './watch.tsx';
+import { getVideos } from './services/videoService.ts';
 
-// function Home() {
-//   return <h1>Home Page</h1>;
-// }
+function WatchRoute({
+	videos,
+	activeVideo,
+	onSelectVideo,
+}: {
+	videos: WatchVideo[];
+	activeVideo: WatchVideo | null;
+	onSelectVideo: (video: WatchVideo) => void;
+}) {
+	const { id } = useParams();
+	const navigate = useNavigate();
 
-// function About() {
-//   return <h1>About Page</h1>;
-// }
+	const matchedVideo =
+		(id ? videos.find((item) => String(item.id) === id) : undefined) ??
+		activeVideo ??
+		videos[0] ??
+		null;
 
-// function Contact() {
-//   return <h1>Contact Page</h1>;
-// }
+	if (!matchedVideo) return null;
 
-// function Profile() {
-// 	return (
-// 		<div>
-// 	<h1>Rosa</h1>
-// 	blabla
-// 	</div>
-// 	)
-// }
+	const upNextVideos = videos.filter((item) => item.id !== matchedVideo.id);
+
+	return (
+		<Watch
+			key={matchedVideo.id}
+			video={matchedVideo}
+			upNextVideos={upNextVideos}
+			onSelectVideo={(selected) => {
+				onSelectVideo(selected);
+				navigate(`/watch/${selected.id}`);
+			}}
+		/>
+	);
+}
 
 function App() {
-	//  const [count, setCount] = useState(0);
+	const [videos, setVideos] = useState<WatchVideo[]>([]);
+	const [activeVideo, setActiveVideo] = useState<WatchVideo | null>(null);
+
+	useEffect(() => {
+		getVideos().then((list) => {
+			setVideos(list);
+			setActiveVideo((prev) => prev ?? list[0] ?? null);
+		});
+	}, []);
 
 	const handleSearch = (query: string) => {
 		console.log('Search query:', query);
@@ -38,16 +61,34 @@ function App() {
 
 	return (
 		<BrowserRouter>
-			<Navbar onSearch={handleSearch} /> 
+			<Navbar onSearch={handleSearch} />
 
-      {/* Routes */}
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/signin" element={<Signin />} />
-        <Route path="/signup" element={<Signup/>} />
-		<Route path="/profile" element={<Profile />} />
-      </Routes>
-			
+			<Routes>
+				<Route path="/" element={<Home onSelectVideo={setActiveVideo} />} />
+				<Route path="/signin" element={<Signin />} />
+				<Route path="/signup" element={<Signup />} />
+				<Route path="/profile" element={<Profile />} />
+				<Route
+					path="/watch"
+					element={
+						<WatchRoute
+							videos={videos}
+							activeVideo={activeVideo}
+							onSelectVideo={setActiveVideo}
+						/>
+					}
+				/>
+				<Route
+					path="/watch/:id"
+					element={
+						<WatchRoute
+							videos={videos}
+							activeVideo={activeVideo}
+							onSelectVideo={setActiveVideo}
+						/>
+					}
+				/>
+			</Routes>
 		</BrowserRouter>
 	);
 }
