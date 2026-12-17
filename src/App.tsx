@@ -1,19 +1,48 @@
-<<<<<<< HEAD
 import { useEffect, useState } from 'react';
-=======
-// import { useState } from 'react';
-import Navbar from './Navbar';
->>>>>>> origin/dev
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useNavigate, useParams } from 'react-router-dom';
 import Navbar from './Navbar';
 import './App.css';
 import Profile from './pages/profile/index.tsx';
 import Signup from './pages/profile/signup.tsx';
 import Signin from './pages/profile/signin.tsx';
-<<<<<<< HEAD
-import Home from './pages/profile/home.tsx';
+import Home from './pages/home/home.tsx';
 import Watch, { type WatchVideo } from './watch.tsx';
 import { getVideos } from './services/videoService.ts';
+
+function WatchRoute({
+	videos,
+	activeVideo,
+	onSelectVideo,
+}: {
+	videos: WatchVideo[];
+	activeVideo: WatchVideo | null;
+	onSelectVideo: (video: WatchVideo) => void;
+}) {
+	const { id } = useParams();
+	const navigate = useNavigate();
+
+	const matchedVideo =
+		(id ? videos.find((item) => String(item.id) === id) : undefined) ??
+		activeVideo ??
+		videos[0] ??
+		null;
+
+	if (!matchedVideo) return null;
+
+	const upNextVideos = videos.filter((item) => item.id !== matchedVideo.id);
+
+	return (
+		<Watch
+			key={matchedVideo.id}
+			video={matchedVideo}
+			upNextVideos={upNextVideos}
+			onSelectVideo={(selected) => {
+				onSelectVideo(selected);
+				navigate(`/watch/${selected.id}`);
+			}}
+		/>
+	);
+}
 
 function App() {
 	const [videos, setVideos] = useState<WatchVideo[]>([]);
@@ -25,76 +54,41 @@ function App() {
 			setActiveVideo((prev) => prev ?? list[0] ?? null);
 		});
 	}, []);
-=======
-import Home from './pages/home/home.tsx';
-
-// function Home() {
-//   return <h1>Home Page</h1>;
-// }
-
-// function About() {
-//   return <h1>About Page</h1>;
-// }
-
-// function Contact() {
-//   return <h1>Contact Page</h1>;
-// }
-
-// function Profile() {
-// 	return (
-// 		<div>
-// 	<h1>Rosa</h1>
-// 	blabla
-// 	</div>
-// 	)
-// }
-
-function App() {
-	//  const [count, setCount] = useState(0);
->>>>>>> origin/dev
 
 	const handleSearch = (query: string) => {
 		console.log('Search query:', query);
 	};
 
-	const upNextVideos = activeVideo
-		? videos.filter((item) => item.id !== activeVideo.id)
-		: [];
-
 	return (
 		<BrowserRouter>
 			<Navbar onSearch={handleSearch} />
 
-<<<<<<< HEAD
 			<Routes>
-				<Route path="/" element={<Home />} />
+				<Route path="/" element={<Home onSelectVideo={setActiveVideo} />} />
 				<Route path="/signin" element={<Signin />} />
 				<Route path="/signup" element={<Signup />} />
 				<Route path="/profile" element={<Profile />} />
 				<Route
 					path="/watch"
 					element={
-						activeVideo ? (
-							<Watch
-								key={activeVideo.id}
-								video={activeVideo}
-								upNextVideos={upNextVideos}
-								onSelectVideo={setActiveVideo}
-							/>
-						) : null
+						<WatchRoute
+							videos={videos}
+							activeVideo={activeVideo}
+							onSelectVideo={setActiveVideo}
+						/>
+					}
+				/>
+				<Route
+					path="/watch/:id"
+					element={
+						<WatchRoute
+							videos={videos}
+							activeVideo={activeVideo}
+							onSelectVideo={setActiveVideo}
+						/>
 					}
 				/>
 			</Routes>
-=======
-      {/* Routes */}
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/signin" element={<Signin />} />
-        <Route path="/signup" element={<Signup/>} />
-		<Route path="/profile" element={<Profile />} />
-      </Routes>
-			
->>>>>>> origin/dev
 		</BrowserRouter>
 	);
 }
