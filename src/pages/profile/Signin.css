@@ -36,7 +36,6 @@ body {
 }
 
 .page-wrapper {
-  min-height: 100vh;
   background-color: #0B1520;
   display: flex;
   flex-direction: column;
@@ -57,6 +56,7 @@ body {
   color: white;
   margin-bottom: 1.65rem;
   margin-bottom: 40px;
+  letter-spacing: 0px;
 }
 
 .view-section.active {
@@ -73,6 +73,16 @@ body {
   font-weight: 300px;
   font-size: 14px;
   padding-left: 6px;
+  border: 2px solid #0F2C4C;
+}
+
+.signinfield:hover {
+  border: 2px solid #00C2A8;
+}
+
+.signinfield:focus {
+  outline: 1px solid #00C2A8;
+  border-color: #00C2A8;
 }
 
 .signinfield2 {
@@ -85,6 +95,16 @@ body {
   font-size: 14px;
   margin-bottom: 3px;
   padding-left: 6px;
+  border: 2px solid #0F2C4C;
+}
+
+.signinfield2:hover {
+  border: 2px solid #00C2A8;
+}
+
+.signinfield2:focus {
+  outline: 1px solid #00C2A8;
+  border-color: #00C2A8;
 }
 
 .emerald-link {
@@ -96,7 +116,7 @@ body {
   transition: color 0.15s ease;
   background-color: #0F2C4C;
   border: none;
-  margin-bottom: 30px;
+  margin-bottom: 20px;
 }
 
 .emerald-link:hover {
@@ -113,6 +133,21 @@ body {
   height: 45px;
   width: 350px;
   font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.btn-auth-primary2 {
+  background-color: #00C2A8;
+  color: #0F2C4C;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: bold;
+  border: none;
+  border-radius: 15px;
+  height: 45px;
+  width: 350px;
+  font-size: 14px;
+  margin-top: 20px;
+  margin-bottom: 10px;
 }
 
 .btn-auth-primary:hover {
@@ -120,8 +155,59 @@ body {
 	background-color: #0aaa95;
 }
 
+.btn-auth-primary2:hover {
+  transform: scale(1.02);
+	background-color: #0aaa95;
+}
+
+
 
 .divider {
   font-size: 14px;
   font-weight: bold;
+}
+
+.nav-icon-back {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0F2C4C;
+  border: none;
+  color: white;
+  scale: 120%;
+}
+
+.nav-icon-back:hover {
+  background-color:#183f68d6;
+  color: #00C2A8;
+}
+
+.card-nav {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+
+.nav-icon-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0F2C4C;
+  border: none;
+  color: white;
+  stroke-width: 3px;
+  scale: 120%;
+}
+
+.nav-icon-close:hover {
+  background-color:#183f68d6;
+  color: #00C2A8;
 }
