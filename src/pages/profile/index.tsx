@@ -1,4 +1,6 @@
+import "./index.css";
+
 export default function Profile() {
 
-  return <h1>This is profile part</h1>
+  return <h1>Hallo wereld</h1>
 }
