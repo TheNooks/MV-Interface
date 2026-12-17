@@ -12,6 +12,8 @@ body {
     grid-template-columns: repeat(5, 1fr);
     gap: 24px 16px; /* row gaps, column gaps */
     padding: 24px;
+    margin-left: 50px;
+    margin-right: 50px;
 }
 
 /* one card = the whole clickable video block */
@@ -66,6 +68,20 @@ body {
     background-color:#0f2c4c;
     opacity: 0.8;
     border-radius: 25px;
+}
+
+.Title {
+    padding-top: 20px;
+    padding-bottom: 5px;
+    margin-left: 74px;
+    text-align: left;
+}
+
+.Lable {
+    color: #5A6A7A;
+    padding-bottom: 20px;
+    margin-left: 74px;
+    text-align: left;
 }
 
 /* fewer columns on smaller screens */

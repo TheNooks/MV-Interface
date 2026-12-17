@@ -1,4 +1,5 @@
 import './video.css'
+import { useEffect } from "react";
 
 
 console.log("video.js loaded");
@@ -156,7 +157,7 @@ function createCard(video: Video) {
     card.innerHTML = `
         <div class="thumb">
             <img class="thumb-img" alt="" loading="lazy">
-            <img class="play-button" src="assets/favicon.ico" alt="">
+            <img class="play-button" src="/playlogoicon.png" alt="">
             <span class="duration"></span>
         </div>
         <h3></h3>
@@ -191,7 +192,7 @@ function showVideos(list: Video[]) {
     }
 }
 
-showVideos(videos);
+// showVideos(videos); //for now in comments to fix a bug
 
 // this code below if for later when the data comes from the database
 
@@ -209,10 +210,15 @@ showVideos(videos);
 
 export default function Home() {
 
+    //runs once, after home is on page, so the video-grid div exists
+    useEffect(() => {
+        showVideos(videos);
+    }, [])
+
   return (
     <div>
-        <h1>Trending on MundiVeo</h1>
-        <p>watching is free - sign in to like, comment and follow creators.</p>
+        <div className='Title'><h1>Trending on MundiVeo</h1></div>
+        <div className='Lable'><p>watching is free - sign in to like, comment and follow creators.</p></div>
 
         <div id="video-grid" className="video-grid"></div>
     </div>
